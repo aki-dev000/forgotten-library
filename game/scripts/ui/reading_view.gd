@@ -7,6 +7,7 @@ extends Control
 @onready var body_label: RichTextLabel = $Panel/Margin/VBox/Body
 @onready var next_button: Button = $Panel/Margin/VBox/NextButton
 @onready var close_button: Button = $Panel/Margin/VBox/CloseButton
+@onready var vbox: VBoxContainer = $Panel/Margin/VBox
 
 const SYSTEM_SPEAKER := "システム"
 
@@ -14,6 +15,7 @@ var _scenes: Array = []
 var _index: int = 0
 var _normal_style: StyleBoxFlat
 var _system_style: StyleBoxFlat
+var _choice_buttons: Array[Button] = []
 
 func _ready() -> void:
 	next_button.pressed.connect(_advance)
@@ -43,7 +45,14 @@ func _build_styles() -> void:
 	_system_style.shadow_color = Color(0.788, 0.655, 0.353, 0.4)
 	_system_style.shadow_size = 6
 
+func _clear_choice_buttons() -> void:
+	for b in _choice_buttons:
+		if is_instance_valid(b):
+			b.queue_free()
+	_choice_buttons.clear()
+
 func _show_current() -> void:
+	_clear_choice_buttons()
 	var entry: Dictionary = _scenes[_index]
 	var speaker := String(entry.get("speaker", ""))
 	var body := String(entry.get("text", ""))
@@ -59,7 +68,46 @@ func _show_current() -> void:
 		speaker_label.remove_theme_color_override("font_color")
 		body_label.remove_theme_color_override("default_color")
 		body_label.text = body
-	next_button.text = "閉じる" if _index == _scenes.size() - 1 else "次へ"
+	var choices = entry.get("choices", [])
+	if typeof(choices) == TYPE_ARRAY and choices.size() > 0:
+		_render_choices(choices)
+		next_button.visible = false
+	else:
+		next_button.visible = true
+		next_button.text = "閉じる" if _index == _scenes.size() - 1 else "次へ"
+
+func _render_choices(choices: Array) -> void:
+	for i in choices.size():
+		var c = choices[i]
+		if typeof(c) != TYPE_DICTIONARY:
+			continue
+		var btn := Button.new()
+		btn.text = String(c.get("label", "選択肢 %d" % (i + 1)))
+		btn.pressed.connect(_on_choice_selected.bind(c))
+		# 「次へ」ボタンの直前に挿入
+		vbox.add_child(btn)
+		vbox.move_child(btn, next_button.get_index())
+		_choice_buttons.append(btn)
+
+func _on_choice_selected(choice: Dictionary) -> void:
+	var key := String(choice.get("key", ""))
+	if key != "":
+		GameState.ending_choice = key
+		SaveManager.save_game()
+	var goto_id := String(choice.get("goto_scene_id", ""))
+	if goto_id != "":
+		var target := _find_index_by_scene_id(goto_id)
+		if target >= 0:
+			_index = target
+			_show_current()
+			return
+	_advance()
+
+func _find_index_by_scene_id(scene_id: String) -> int:
+	for i in _scenes.size():
+		if String(_scenes[i].get("scene_id", "")) == scene_id:
+			return i
+	return -1
 
 func _advance() -> void:
 	if _index < _scenes.size() - 1:
