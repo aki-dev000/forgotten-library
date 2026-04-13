@@ -110,6 +110,15 @@ func _find_index_by_scene_id(scene_id: String) -> int:
 	return -1
 
 func _advance() -> void:
+	var current: Dictionary = _scenes[_index]
+	var goto_id := String(current.get("goto_scene_id", ""))
+	if goto_id != "":
+		var target := _find_index_by_scene_id(goto_id)
+		if target >= 0:
+			_index = target
+			_show_current()
+			GameState.progress_to(chapter_num, String(_scenes[_index].get("scene_id", "")))
+			return
 	if _index < _scenes.size() - 1:
 		_index += 1
 		_show_current()
