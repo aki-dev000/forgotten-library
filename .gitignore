@@ -13,6 +13,10 @@ export_presets.cfg
 .env.local
 .env.*.local
 
+# フォント (バイナリ大、setup_font.sh で取得)
+game/assets/fonts/*.ttf
+game/assets/fonts/*.otf
+
 # OS
 .DS_Store
 Thumbs.db

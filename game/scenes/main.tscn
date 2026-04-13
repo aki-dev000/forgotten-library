@@ -41,7 +41,7 @@ autowrap_mode = 2
 
 [node name="ReadButton" type="Button" parent="Margin/VBox"]
 layout_mode = 2
-text = "物語を読む"
+text = "物語を読む（章を選ぶ）"
 
 [node name="FragmentsButton" type="Button" parent="Margin/VBox"]
 layout_mode = 2

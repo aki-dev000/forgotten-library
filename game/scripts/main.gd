@@ -7,6 +7,7 @@ extends Control
 
 const READING_SCENE := preload("res://scenes/ui/reading_view.tscn")
 const FRAGMENT_SCENE := preload("res://scenes/ui/fragment_list.tscn")
+const CHAPTER_SELECT_SCENE := preload("res://scenes/ui/chapter_select.tscn")
 
 func _ready() -> void:
 	read_button.pressed.connect(_on_read_pressed)
@@ -21,8 +22,7 @@ func _refresh_status(total: int) -> void:
 	]
 
 func _on_read_pressed() -> void:
-	var view := READING_SCENE.instantiate()
-	view.chapter_num = GameState.current_chapter
+	var view := CHAPTER_SELECT_SCENE.instantiate()
 	add_child(view)
 
 func _on_fragments_pressed() -> void:
