@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 64
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "忘却の図書館"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="Status" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "司書、ようこそ。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ReadButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+text = "物語を読む"
+
+[node name="FragmentsButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+text = "断片を見る"
+
+[node name="IdleButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+text = "断片を一つ拾う（仮）"
